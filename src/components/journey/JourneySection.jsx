@@ -82,14 +82,10 @@ const Detail = ({ item }) => {
             <span className="flex items-center gap-1"><MapPin aria-hidden="true" className="h-3 w-3" /> {exp.localizacao}</span>
             <span suppressHydrationWarning className="flex items-center gap-1"><CalendarDays aria-hidden="true" className="h-3 w-3" /> {when}</span>
           </div>
-          <ul className="mt-4 space-y-2 text-sm leading-relaxed text-foreground/80">
-            {tr(exp.destaques).map((text) => (
-              <li key={text} className="flex gap-2">
-                <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary-text" />
-                <span>{text}</span>
-              </li>
-            ))}
-          </ul>
+          {/* As atividades ficam na seção Experiência: aqui só o resumo, para não repetir o texto. */}
+          <a href="#experiencia" className="mt-4 inline-block font-mono text-xs text-primary-text hover:underline">
+            {t.journey.seeExperience}
+          </a>
           {exp.tecnologias?.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-2">
               {exp.tecnologias.map((tech) => (

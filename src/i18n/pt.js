@@ -2,7 +2,7 @@ export const pt = {
   meta: {
     title: 'Lucas Ferreira — Engenheiro de Software',
     description:
-      'Lucas Ferreira, engenheiro de software especializado em Java e sistemas backend. Arquitetura de software, sistemas distribuídos, DevOps. São Luís, MA.',
+      'Lucas Ferreira, engenheiro de software: backend em Java e Spring Boot, Angular em micro frontends e ferramentas para desenvolvedores. São Luís, MA.',
   },
   a11y: {
     skipLink: 'Pular para o conteúdo',
@@ -12,8 +12,9 @@ export const pt = {
   },
   nav: {
     principal: 'Principal',
+    engenharia: 'Casos',
+    experiencia: 'Experiência',
     sobre: 'Sobre',
-    trajetoria: 'Trajetória',
     servicos: 'Serviços',
     projetos: 'Projetos',
     contatos: 'Contatos',
@@ -34,17 +35,17 @@ export const pt = {
     'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
   ],
   hero: {
-    badge: 'engenheiro_software --backend --devops',
+    badge: 'engenheiro_software --backend --plataforma',
     available: 'Aberto a oportunidades',
     title: 'Engenheiro de Software',
-    bio: 'Engenheiro de software com foco em backend (Java, Spring Boot) e experiência em microsserviços, micro frontends e DevOps. Construo soluções escaláveis em ambientes complexos.',
+    bio: 'Backend em Java e Spring Boot, front-end em Angular e ferramentas para desenvolvedores. Na Pulse (Grupo Mateus), construí a API de notificações que atende milhares de usuários, propus e desenvolvi o hub de ambiente local usado pelos desenvolvedores e investigo falhas em serviços de outros times.',
     viewProjects: 'Ver projetos',
     contact: 'Contato',
   },
   about: {
-    label: '02 — Sobre',
+    label: '04 — Sobre',
     title: 'Sobre mim',
-    summary: 'Profissional full stack com forte foco em backend e conhecimentos sólidos em frontend, DevOps e infraestrutura. Apaixonado por aprender, enfrentar desafios e transformar problemas em soluções escaláveis e eficientes, com experiência prática em ambientes complexos.',
+    summary: 'Atuo do entendimento do problema à sustentação em produção. Meu foco é backend, com front-end em Angular, e boa parte do que faço destrava outros times: ambiente de desenvolvimento, diagnóstico de falhas e padrões. Também colaboro como voluntário em infraestrutura de pesquisa no LSDi/UFMA.',
     skillsTitle: 'Tecnologias',
     educationTitle: 'Formação',
     languagesTitle: 'Idiomas',
@@ -58,9 +59,11 @@ export const pt = {
     ],
   },
   experience: {
+    label: '03 — Experiência',
     title: 'Experiências',
     current: 'atual',
     present: 'atual',
+    website: 'Site da instituição',
   },
   research: {
     title: 'Pesquisa & Extensão',
@@ -69,17 +72,14 @@ export const pt = {
   },
   proof: {
     title: 'Onde já atuei',
-    experiences: 'experiências profissionais',
-    years: 'anos de experiência',
-    certificates: 'cursos e certificados',
-    research: 'projetos de pesquisa e extensão',
   },
   journey: {
-    label: '03 — Trajetória',
+    label: '05 — Trajetória',
     title: 'Trajetória',
     subtitle: 'Trabalho, pesquisa, formação e cursos em uma só linha do tempo. Clique em um período para ver os detalhes.',
     certificates: (n) => (n === 1 ? 'certificado' : 'certificados'),
     tracks: 'Trilhas concluídas',
+    seeExperience: 'Ver atividades em Experiência',
     older: 'Mais antigo',
     newer: 'Mais recente',
   },
@@ -89,7 +89,7 @@ export const pt = {
     lanes: { education: 'Formação', work: 'Trabalho', research: 'Pesquisa', courses: 'Cursos' },
   },
   services: {
-    label: '06 — Serviços',
+    label: '07 — Serviços',
     title: 'Serviços para o seu projeto',
     subtitle: 'Disponível para projetos freelance, da ideia à entrega pronta para usar.',
     quote: 'Solicitar orçamento',
@@ -118,7 +118,7 @@ export const pt = {
     ],
   },
   cases: {
-    label: '04 — Estudos de caso',
+    label: '02 — Estudos de caso',
     title: 'Estudos de caso',
     subtitle: 'Problemas reais que resolvi, o que fiz e o resultado.',
     context: 'Contexto',
@@ -132,7 +132,7 @@ export const pt = {
     link: 'Currículo imprimível',
   },
   projects: {
-    label: '05 — Projetos',
+    label: '06 — Projetos',
     title: 'Projetos em Destaque',
     subtitle: 'Uma seleção dos meus projetos mais recentes no GitHub.',
     errorTitle: 'Oops! Algo deu errado.',
@@ -162,14 +162,14 @@ export const pt = {
     },
   },
   contact: {
-    label: '08 — Contato',
+    label: '09 — Contato',
     prompt: '$ echo "Vamos conversar?"',
     title: 'Entre em Contato',
     subtitle: 'Conecte-se comigo através das redes abaixo. Estou sempre aberto a novas oportunidades, colaborações e projetos freelance!',
     schedule: 'Agendar',
   },
   process: {
-    label: '07 — Como eu trabalho',
+    label: '08 — Como eu trabalho',
     title: 'Como eu trabalho',
     subtitle: 'Um caminho claro da primeira conversa até a entrega, sem surpresas pelo caminho.',
     steps: [
@@ -193,24 +193,24 @@ export const pt = {
     ai: {
       file: 'ia-no-processo.md',
       title: 'Como uso IA no desenvolvimento',
-      subtitle: 'A IA acelera o trabalho; as decisões e a responsabilidade pela entrega continuam comigo.',
+      subtitle: 'Uso IA de forma estruturada, inclusive para gerar boa parte do código. Especificação, decisões e validação são minhas.',
       helps: {
         title: 'A IA me ajuda a',
         items: [
-          'explorar alternativas de solução mais rápido',
-          'escrever rascunhos de código, testes e documentação',
-          'revisar trechos e apontar problemas que passariam batido',
+          'detalhar especificações e planos por etapa',
+          'gerar código e testes a partir deles',
+          'revisar o resultado com um segundo agente',
         ],
       },
       mine: {
         title: 'Continua comigo',
         items: [
-          'arquitetura e decisões de escopo',
-          'revisão de tudo que entra no projeto',
-          'segurança, dados sensíveis e qualidade da entrega',
+          'requisitos, regras de negócio e arquitetura',
+          'cortar escopo e reverter propostas erradas',
+          'testar em tela antes de entregar',
         ],
       },
-      note: 'na prática: ciclos mais curtos, com revisão humana em tudo que vai para produção.',
+      note: 'na prática: engenharia de software assistida por IA, com especificação, revisão e validação humanas.',
     },
   },
   quote: {

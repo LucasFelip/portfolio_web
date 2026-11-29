@@ -11,25 +11,28 @@ export const experiencesData = [
     terminoMes: '',
     terminoAno: '',
     cargo: {
-      pt: 'Programador Pleno - Engenheiro de Software',
-      en: 'Mid-level Developer - Software Engineer',
+      pt: 'Programador Pleno · Engenheiro de Software',
+      en: 'Software Engineer (Mid-level)',
     },
-    statusLabel: { pt: 'Em produção', en: 'In production' },
+    statusLabel: { pt: 'Engenheiro de software', en: 'Software engineer' },
+    // Trabalho atual: descreve problema, papel e estado, sem nomes de sistemas nem detalhes técnicos internos.
     destaques: {
       pt: [
-        'Engenharia de software na frente de pesquisa e inovação: projetos internos que ampliam a capacidade dos demais times, como ferramentas de engenharia e arquitetura e bibliotecas compartilhadas.',
-        'Full stack com front-end em Angular e arquitetura de micro frontends (MFE) e back-end em microsserviços.',
-        'Diagnóstico de falhas em serviços de outros times a partir de logs e evidências, com correção quando o problema está nas soluções da equipe.',
-        'Contribuição na definição de boas práticas de desenvolvimento e arquitetura.',
+        'No time de Engenharia e Arquitetura, propus e desenvolvi, quase integralmente, um hub desktop (Flutter e Docker) que sobe o ambiente local a partir de um catálogo versionado de serviços, em uso pelos desenvolvedores.',
+        'Desenhei, com apoio de arquitetura, e construí a maior parte das APIs de notificações e de pesquisas de satisfação do ERP web corporativo, ambas em produção para milhares de usuários.',
+        'Liderei a reconstrução, no padrão corporativo, da API de um sistema de atendimento logístico nascido em plataforma low-code com IA, em produção e repassado ao time responsável.',
+        'Assumi uma plataforma low-code de cadastros sobre bases legadas e implementei trilha de auditoria e otimizações de desempenho; em medição local, uma listagem caiu de 18,4 s para 1,3 s.',
+        'Em rodízio de suporte, diagnostico falhas em serviços de outros times e capacito equipes em Kafka; também elaboro pareceres técnicos para a gestão.',
       ],
       en: [
-        'Software engineering on the research and innovation front: internal projects that expand other teams\' capabilities, such as engineering and architecture tooling and shared libraries.',
-        'Full stack work with Angular front-ends in a micro frontends (MFE) architecture and microservices back-ends.',
-        'Diagnosing failures in other teams\' services from logs and evidence, fixing them when the issue lies in our own solutions.',
-        'Contributing to the definition of development and architecture best practices.',
+        'In the Engineering and Architecture team, proposed and built, almost entirely, a desktop hub (Flutter and Docker) that starts the local environment from a versioned service catalog, in use by developers.',
+        'Designed, with architecture support, and built most of the notification and satisfaction survey APIs of the corporate web ERP, both in production for thousands of users.',
+        'Led the rebuild, to corporate standards, of the API of a logistics service desk first created on an AI low-code platform, now in production and handed over to the owning team.',
+        'Took over a low-code record management platform on legacy databases and implemented an audit trail and performance improvements; in a local benchmark, one listing went from 18.4 s to 1.3 s.',
+        'On a support rotation, I diagnose failures in other teams\' services and coach teams on Kafka; I also write technical assessments for management.',
       ],
     },
-    tecnologias: ['Angular', 'Micro Frontends', { pt: 'Microsserviços', en: 'Microservices' }, 'Java', 'Spring Boot', 'Kafka'],
+    tecnologias: ['Java', 'Spring Boot', 'Angular', 'Micro Frontends', 'Flutter', 'Docker', 'Azure Cosmos DB', 'PostgreSQL', 'SQL Server'],
     link: 'https://www.grupomateus.com.br/',
   },
   {
@@ -58,7 +61,7 @@ export const experiencesData = [
       ],
     },
     tecnologias: ['GitLab CI/CD', 'DevOps', { pt: 'Armazenamento distribuído', en: 'Distributed storage' }],
-    link: 'https://ufma.br',
+    link: 'https://www.lsdi.ufma.br',
   },
   {
     imagemLink: '/logos/coreplan.png',
@@ -134,6 +137,6 @@ export const experiencesData = [
       ],
     },
     tecnologias: ['Apache Pinot', 'MongoDB', 'Oracle PL/SQL', 'Java EE'],
-    link: 'https://www.jucema.ma.gov.br/',
+    link: 'https://portal.jucema.ma.gov.br/',
   },
 ];

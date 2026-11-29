@@ -2,7 +2,7 @@ export const en = {
   meta: {
     title: 'Lucas Ferreira — Software Engineer',
     description:
-      'Lucas Ferreira, software engineer specialized in Java and backend systems. Software architecture, distributed systems, DevOps. São Luís, Brazil.',
+      'Lucas Ferreira, software engineer: Java and Spring Boot back-ends, Angular micro frontends and developer tooling. São Luís, Brazil.',
   },
   a11y: {
     skipLink: 'Skip to content',
@@ -12,8 +12,9 @@ export const en = {
   },
   nav: {
     principal: 'Home',
+    engenharia: 'Cases',
+    experiencia: 'Experience',
     sobre: 'About',
-    trajetoria: 'Journey',
     servicos: 'Services',
     projetos: 'Projects',
     contatos: 'Contact',
@@ -34,17 +35,17 @@ export const en = {
     'July', 'August', 'September', 'October', 'November', 'December',
   ],
   hero: {
-    badge: 'software_engineer --backend --devops',
+    badge: 'software_engineer --backend --platform',
     available: 'Open to opportunities',
     title: 'Software Engineer',
-    bio: 'Software engineer focused on backend (Java, Spring Boot), with experience in microservices, micro frontends and DevOps. I build scalable solutions in complex environments.',
+    bio: 'Java and Spring Boot back-ends, Angular front-ends and developer tooling. At Pulse (Grupo Mateus), I built the notification API that serves thousands of users, proposed and developed the local environment hub developers use, and investigate failures in other teams\' services.',
     viewProjects: 'View projects',
     contact: 'Contact',
   },
   about: {
-    label: '02 — About',
+    label: '04 — About',
     title: 'About me',
-    summary: 'Full stack professional with a strong backend focus and solid knowledge of frontend, DevOps and infrastructure. I love learning, taking on challenges and turning problems into scalable, efficient solutions, with hands-on experience in complex environments.',
+    summary: 'I work from understanding the problem to supporting it in production. My focus is the back-end, with Angular on the front, and much of what I do unblocks other teams: development environments, failure diagnosis and standards. I also volunteer on research infrastructure at LSDi/UFMA.',
     skillsTitle: 'Technologies',
     educationTitle: 'Education',
     languagesTitle: 'Languages',
@@ -58,9 +59,11 @@ export const en = {
     ],
   },
   experience: {
+    label: '03 — Experience',
     title: 'Experience',
     current: 'current',
     present: 'present',
+    website: 'Organization website',
   },
   research: {
     title: 'Research & Outreach',
@@ -69,17 +72,14 @@ export const en = {
   },
   proof: {
     title: 'Where I have worked',
-    experiences: 'professional roles',
-    years: 'years of experience',
-    certificates: 'courses and certificates',
-    research: 'research and outreach projects',
   },
   journey: {
-    label: '03 — Journey',
+    label: '05 — Journey',
     title: 'Journey',
     subtitle: 'Work, research, education and courses on a single timeline. Click a period to see the details.',
     certificates: (n) => (n === 1 ? 'certificate' : 'certificates'),
     tracks: 'Completed tracks',
+    seeExperience: 'See activities under Experience',
     older: 'Older',
     newer: 'Newer',
   },
@@ -89,7 +89,7 @@ export const en = {
     lanes: { education: 'Education', work: 'Work', research: 'Research', courses: 'Courses' },
   },
   services: {
-    label: '06 — Services',
+    label: '07 — Services',
     title: 'Services for your project',
     subtitle: 'Available for freelance projects, from idea to a ready-to-use delivery.',
     quote: 'Request a quote',
@@ -118,7 +118,7 @@ export const en = {
     ],
   },
   cases: {
-    label: '04 — Case studies',
+    label: '02 — Case studies',
     title: 'Case studies',
     subtitle: 'Real problems I solved, what I did and the outcome.',
     context: 'Context',
@@ -132,7 +132,7 @@ export const en = {
     link: 'Printable résumé',
   },
   projects: {
-    label: '05 — Projects',
+    label: '06 — Projects',
     title: 'Featured Projects',
     subtitle: 'A selection of my most recent projects on GitHub.',
     errorTitle: 'Oops! Something went wrong.',
@@ -162,14 +162,14 @@ export const en = {
     },
   },
   contact: {
-    label: '08 — Contact',
+    label: '09 — Contact',
     prompt: '$ echo "Let\'s talk?"',
     title: 'Get in Touch',
     subtitle: "Connect with me through the channels below. I'm always open to new opportunities, collaborations and freelance projects!",
     schedule: 'Schedule',
   },
   process: {
-    label: '07 — How I work',
+    label: '08 — How I work',
     title: 'How I work',
     subtitle: 'A clear path from the first conversation to delivery, with no surprises along the way.',
     steps: [
@@ -193,24 +193,24 @@ export const en = {
     ai: {
       file: 'ai-in-the-process.md',
       title: 'How I use AI in development',
-      subtitle: 'AI speeds the work up; decisions and responsibility for the delivery stay with me.',
+      subtitle: 'I use AI in a structured way, including to generate much of the code. Specification, decisions and validation are mine.',
       helps: {
         title: 'AI helps me',
         items: [
-          'explore solution alternatives faster',
-          'draft code, tests and documentation',
-          'review snippets and point out problems that would slip through',
+          'detail specifications and step-by-step plans',
+          'generate code and tests from them',
+          'review the result with a second agent',
         ],
       },
       mine: {
         title: 'Stays with me',
         items: [
-          'architecture and scope decisions',
-          'review of everything that enters the project',
-          'security, sensitive data and delivery quality',
+          'requirements, business rules and architecture',
+          'cutting scope and reverting wrong proposals',
+          'testing on screen before delivery',
         ],
       },
-      note: 'in practice: shorter cycles, with human review of everything that goes to production.',
+      note: 'in practice: AI-assisted software engineering, with human specification, review and validation.',
     },
   },
   quote: {

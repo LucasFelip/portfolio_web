@@ -12,6 +12,7 @@ import ContactSection from '@/components/ContactSection';
 import { m, AnimatePresence, MotionConfig, LazyMotion, domAnimation } from 'framer-motion';
 import { useI18n } from '@/i18n';
 import CaseStudiesSection from '@/components/engineering/CaseStudiesSection';
+import ExperienceSection from '@/components/ExperienceSection';
 
 const PortfolioPage = () => {
   const { t } = useI18n();
@@ -39,9 +40,10 @@ const PortfolioPage = () => {
         >
             <HeroSection />
             <ProofStrip />
+            <CaseStudiesSection />
+            <ExperienceSection />
             <AboutSection />
             <JourneySection />
-            <CaseStudiesSection />
             <ProjectsSection />
             <ServicesSection />
             <ProcessSection />

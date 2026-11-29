@@ -1,6 +1,6 @@
 import React from 'react';
 import { m } from 'framer-motion';
-import { Home, User, Briefcase, Mail, Github, Wrench, Download } from 'lucide-react';
+import { Home, User, Briefcase, Layers, Mail, Github, Wrench, Download } from 'lucide-react';
 import { navItems, useActiveSection } from '@/hooks/useActiveSection';
 import { CV_URL } from '@/lib/constants';
 import { useI18n } from '@/i18n';
@@ -8,8 +8,9 @@ import LanguageToggle from '@/components/LanguageToggle';
 
 const icons = {
   principal: Home,
+  engenharia: Layers,
+  experiencia: Briefcase,
   sobre: User,
-  trajetoria: Briefcase,
   servicos: Wrench,
   projetos: Github,
   contatos: Mail,
@@ -46,7 +47,7 @@ const Header = () => {
               whileTap={{ scale: 0.95 }}
             >
               <Icon aria-hidden="true" className="w-3.5 h-3.5 z-10" />
-              <span className="z-10 hidden md:inline">{t.nav[item.id]}</span>
+              <span className="z-10 hidden lg:inline">{t.nav[item.id]}</span>
             </m.button>
           );
         })}
@@ -57,7 +58,7 @@ const Header = () => {
           className="ml-1 flex items-center gap-2 px-1.5 xs:px-3 py-1.5 rounded-md border border-primary/40 font-mono text-xs uppercase tracking-wide text-primary-text transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Download aria-hidden="true" className="w-3.5 h-3.5" />
-          <span className="hidden md:inline">{t.cv.short}</span>
+          <span className="hidden lg:inline">{t.cv.short}</span>
         </a>
         <LanguageToggle />
       </nav>

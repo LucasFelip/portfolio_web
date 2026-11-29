@@ -1,14 +1,15 @@
 import React from 'react';
 import { m } from 'framer-motion';
-import { Home, User, Briefcase, Mail, Github, Wrench } from 'lucide-react';
+import { Home, User, Briefcase, Layers, Mail, Github, Wrench } from 'lucide-react';
 import changelog from '@/data/changelog.generated.json';
 import { navItems, useActiveSection } from '@/hooks/useActiveSection';
 import { useI18n } from '@/i18n';
 
 const icons = {
   principal: Home,
+  engenharia: Layers,
+  experiencia: Briefcase,
   sobre: User,
-  trajetoria: Briefcase,
   servicos: Wrench,
   projetos: Github,
   contatos: Mail,
@@ -47,7 +48,7 @@ const Footer = () => {
                       whileTap={{ scale: 0.95 }}
                   >
                     <Icon aria-hidden="true" className="w-3.5 h-3.5 z-10" />
-                    <span className="z-10 hidden md:inline">{t.nav[item.id]}</span>
+                    <span className="z-10 hidden lg:inline">{t.nav[item.id]}</span>
                   </m.button>
               );
             })}

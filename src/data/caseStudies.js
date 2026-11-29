@@ -1,6 +1,90 @@
-// Estudos de caso. Fonte: currículo (PDF em /public). Só entram fatos e números que constam no CV;
-// ao enriquecer (decisões técnicas, aprendizados), confirme com o Lucas. Campos de texto são { pt, en }.
+// Estudos de caso. Só entram fatos confirmados; ao enriquecer (decisões técnicas, números, aprendizados), confirme
+// com o Lucas. Nos casos do trabalho atual: sem nomes de sistemas, sem detalhes técnicos internos e sem números não
+// autorizados. Campos de texto são { pt, en }.
 export const caseStudies = [
+  {
+    id: 'dev-hub',
+    organizacao: 'Pulse · Grupo Mateus',
+    titulo: { pt: 'Hub de ambiente de desenvolvimento local', en: 'Local development environment hub' },
+    contexto: {
+      pt: 'Cada pessoa precisava montar na própria máquina bancos, mensageria, identidade e emuladores. Levava dias e gerava ambientes diferentes.',
+      en: 'Each developer had to set up databases, messaging, identity and emulators on their own machine. It took days and produced inconsistent environments.',
+    },
+    acoes: {
+      pt: [
+        'Propus a ferramenta quando o apoio manual deixou de escalar.',
+        'Desenvolvi quase integralmente o aplicativo desktop multiplataforma, com apoio pontual de design e empacotamento.',
+        'Organizei os serviços em um catálogo versionado, atualizado sem publicar uma nova versão do aplicativo.',
+      ],
+      en: [
+        'Proposed the tool when manual support stopped scaling.',
+        'Built the cross-platform desktop app almost entirely, with occasional design and packaging help.',
+        'Organized the services in a versioned catalog, updated without releasing a new version of the app.',
+      ],
+    },
+    resultado: {
+      metrica: { pt: 'Em uso pelos devs', en: 'In use by developers' },
+      descricao: {
+        pt: 'ambiente padronizado entre projetos e iniciado com um clique, segundo o retorno de quem usa',
+        en: 'consistent environment across projects, started with one click, according to user feedback',
+      },
+    },
+    stack: ['Flutter', 'Dart', 'Docker'],
+  },
+  {
+    id: 'notifications',
+    organizacao: 'Pulse · Grupo Mateus',
+    titulo: { pt: 'Notificações in-app do ERP web', en: 'In-app notifications for the web ERP' },
+    contexto: {
+      pt: 'Faltava um canal central para avisar os usuários do ERP sobre novidades e manutenções, com público segmentado.',
+      en: 'There was no central channel to tell ERP users about news and maintenance, with targeted audiences.',
+    },
+    acoes: {
+      pt: [
+        'Desenhei a solução, com apoio de arquitetura, e a apresentei a um comitê técnico.',
+        'Construí a maior parte da API, do agendamento e publicação dos avisos à leitura por cada usuário.',
+        'Evoluí e mantive o portal de administração em Angular, criado por outra pessoa do time.',
+      ],
+      en: [
+        'Designed the solution, with architecture support, and presented it to a technical committee.',
+        'Built most of the API, from scheduling and publishing announcements to per-user reading.',
+        'Extended and maintained the Angular admin portal, originally created by a teammate.',
+      ],
+    },
+    resultado: {
+      metrica: { pt: 'Em produção desde out/2025', en: 'In production since Oct 2025' },
+      descricao: { pt: 'canal central de avisos para milhares de usuários do ERP web', en: 'central announcement channel for thousands of web ERP users' },
+    },
+    stack: ['Java 21', 'Spring Boot', 'Azure Cosmos DB', 'Angular'],
+  },
+  {
+    id: 'logistics-desk',
+    organizacao: 'Pulse · Grupo Mateus',
+    titulo: { pt: 'Atendimento de ocorrências de entrega', en: 'Delivery incident service desk' },
+    contexto: {
+      pt: 'Uma área de negócio tratava ocorrências de entrega em um protótipo criado em plataforma low-code com IA, fora do padrão corporativo.',
+      en: 'A business unit handled delivery incidents on a prototype built with an AI low-code platform, outside corporate standards.',
+    },
+    acoes: {
+      pt: [
+        'Escrevi os planos de migração, em nuvem e on-premise; a escolha pela nuvem saiu do debate com a arquitetura.',
+        'Reconstruí as regras de negócio em uma API Java, com login corporativo e acesso por perfil.',
+        'Integrei dados corporativos para preencher e validar notas fiscais.',
+        'Entreguei o sistema ao time responsável com um roteiro de transição; o front-end foi desenvolvido em equipe.',
+      ],
+      en: [
+        'Wrote cloud and on-premise migration plans; the cloud choice came from discussion with architecture.',
+        'Rebuilt the business rules in a Java API, with corporate sign-in and role-based access.',
+        'Integrated corporate data to prefill and validate invoices.',
+        'Handed the system over to the owning team with a transition guide; the front-end was a team effort.',
+      ],
+    },
+    resultado: {
+      metrica: { pt: 'Em produção desde jun/2026', en: 'In production since Jun 2026' },
+      descricao: { pt: 'reconstruído no padrão corporativo, estabilizado e transferido ao time responsável', en: 'rebuilt to corporate standards, stabilized and handed over to the owning team' },
+    },
+    stack: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Angular'],
+  },
   {
     id: 'sapre',
     organizacao: 'Tribunal de Justiça do Maranhão',
@@ -26,57 +110,5 @@ export const caseStudies = [
       descricao: { pt: 'redução do tempo médio de pagamento de precatórios durante a minha atuação no projeto', en: 'reduction in the average payment time for court-ordered payments during my work on the project' },
     },
     stack: ['Java EE', 'PostgreSQL', 'Jasper Reports', 'Jira'],
-  },
-  {
-    id: 'jucema',
-    organizacao: 'Junta Comercial do Maranhão',
-    titulo: { pt: 'Modernização da Consulta Empresarial', en: 'Business Lookup modernization' },
-    contexto: {
-      pt: 'Sistema legado em Java 8, JSP e XHTML sobre banco Oracle PL/SQL.',
-      en: 'Legacy system in Java 8, JSP and XHTML on an Oracle PL/SQL database.',
-    },
-    acoes: {
-      pt: [
-        'Reestruturei a arquitetura e migrei a base legada de forma gradual.',
-        'Reescrevi a estrutura de dados a partir da modelagem de classes, minimizando o impacto para os usuários.',
-        'Rodei testes comparativos entre MongoDB e Apache Pinot, mantendo os sistemas legados no ar durante a migração.',
-      ],
-      en: [
-        'Restructured the architecture and migrated the legacy database gradually.',
-        'Rewrote the data structure from the class model, minimizing the impact on users.',
-        'Ran comparative tests between MongoDB and Apache Pinot while keeping the legacy systems running during the migration.',
-      ],
-    },
-    resultado: {
-      metrica: { pt: '40% de melhoria com Pinot', en: '40% improvement with Pinot' },
-      descricao: { pt: 'nos testes comparativos de desempenho (MongoDB: 15–20%)', en: 'in the comparative performance tests (MongoDB: 15–20%)' },
-    },
-    stack: ['Apache Pinot', 'MongoDB', 'Oracle PL/SQL', 'Java EE'],
-  },
-  {
-    id: 'spa',
-    organizacao: 'Coreplan',
-    titulo: { pt: 'Automação do fluxo de RPV (SPA)', en: 'RPV flow automation (SPA)' },
-    contexto: {
-      pt: 'Sistema de Processos Automatizado (SPA) usado por procuradorias (PGE-MA e PGM-SLZ).',
-      en: 'Automated Process System (SPA) used by attorney offices (PGE-MA and PGM-SLZ).',
-    },
-    acoes: {
-      pt: [
-        'Implementei automações em Python e Selenium para o fluxo de RPV.',
-        'Documentei os fluxos de processo em Bizagi, padronizando informações e a consistência dos dados.',
-        'Criei manuais e treinamentos personalizados, individuais e em grupos de até 10 pessoas, para que cada colaborador resolvesse, em média, 20 chamados por semana.',
-      ],
-      en: [
-        'Implemented Python and Selenium automations for the RPV flow.',
-        'Documented process flows in Bizagi, standardizing information and data consistency.',
-        'Created manuals and tailored training, individually and in groups of up to 10 people, so each employee could resolve 20 tickets per week on average.',
-      ],
-    },
-    resultado: {
-      metrica: { pt: '+40% em pagamentos', en: '+40% in payments' },
-      descricao: { pt: 'nos pagamentos pelo fluxo de RPV, com as automações em Python e Selenium', en: 'in payments through the RPV flow, with the Python and Selenium automations' },
-    },
-    stack: ['Python', 'Selenium', 'Bizagi'],
   },
 ];

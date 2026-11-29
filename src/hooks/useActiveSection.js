@@ -3,15 +3,16 @@ import { useCallback, useEffect, useState } from 'react';
 // Seções navegáveis do site. Fonte única para Header e Footer.
 export const navItems = [
   { id: 'principal', label: 'Principal' },
+  { id: 'engenharia', label: 'Casos' },
+  { id: 'experiencia', label: 'Experiência' },
   { id: 'sobre', label: 'Sobre' },
-  { id: 'trajetoria', label: 'Trajetória' },
   { id: 'projetos', label: 'Projetos' },
   { id: 'servicos', label: 'Serviços' },
   { id: 'contatos', label: 'Contatos' },
 ];
 
 // Seções que não têm item no menu e o item que fica ativo enquanto elas estão na tela.
-const SECTION_OWNER = { engenharia: 'trajetoria', processo: 'servicos' };
+const SECTION_OWNER = { trajetoria: 'sobre', processo: 'servicos' };
 const trackedSections = [...navItems.map(({ id }) => [id, id]), ...Object.entries(SECTION_OWNER)];
 
 const prefersReducedMotion = () =>

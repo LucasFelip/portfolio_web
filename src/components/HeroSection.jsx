@@ -13,7 +13,7 @@ import { scrollToSection } from '@/hooks/useActiveSection';
 // só entram aqui experiências sem terminoAno (em andamento) e com statusLabel definido
 const currentExperiences = experiencesData.filter((exp) => !exp.terminoAno && exp.statusLabel);
 
-const stack = ['Java', 'Spring', 'Angular', 'Flutter', 'Docker', 'Azure', 'Go', 'Selenium'];
+const stack = ['Java', 'Spring Boot', 'Angular', 'Flutter', 'Docker', 'Azure', 'PostgreSQL', 'SQL Server'];
 
 const HeroSection = () => {
   const { t, tr } = useI18n();

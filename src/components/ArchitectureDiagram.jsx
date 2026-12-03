@@ -20,14 +20,16 @@ const Connector = ({ className = '', vertical = false, lit = false }) => (
   </div>
 );
 
-const Node = ({ id, node, active, onSelect, className = '' }) => {
+const Node = ({ id, node, active, onSelect, className = '', wide = false }) => {
   const Icon = ICONS[id];
   return (
     <button
       type="button"
       onClick={() => onSelect(id)}
       aria-pressed={active}
-      className={`group flex w-full items-center gap-4 rounded-lg border p-4 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+      className={`group flex h-full w-full items-center justify-center gap-3 rounded-lg border p-4 text-center transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+        wide ? 'flex-row' : 'flex-col'
+      } ${
         active
           ? 'border-primary bg-primary/10 shadow-[0_0_28px_-8px_hsl(var(--primary))]'
           : 'border-border bg-card/60 hover:border-primary/50'
@@ -40,7 +42,7 @@ const Node = ({ id, node, active, onSelect, className = '' }) => {
       >
         <Icon aria-hidden="true" className="h-6 w-6" />
       </span>
-      <span className="min-w-0">
+      <span className={`min-w-0 ${wide ? 'text-left' : ''}`}>
         <span className="block text-base font-semibold text-foreground md:text-lg">{node.name}</span>
         <span className="block font-mono text-xs uppercase tracking-wide text-primary-text">{node.analogy}</span>
       </span>
@@ -92,24 +94,23 @@ const ArchitectureDiagram = () => {
       </div>
 
       <div className="mx-auto max-w-4xl">
-        <div className="grid grid-cols-1 items-center md:grid-cols-[1fr_4rem_1fr_4rem_1fr]">
+        <div className="grid grid-cols-1 items-stretch md:grid-cols-[1fr_4rem_1fr_4rem_1fr]">
           <Node {...nodeProps('screens')} />
-          <Connector lit={lit} />
+          <Connector lit={lit} className="md:self-center" />
           <Node {...nodeProps('rules')} />
-          <Connector lit={lit} />
+          <Connector lit={lit} className="md:self-center" />
           <Node {...nodeProps('data')} />
 
           <Connector vertical lit={lit} className="md:col-start-3 md:row-start-2" />
           <Node {...nodeProps('integrations')} className="md:col-start-3 md:row-start-3" />
 
           <div aria-hidden="true" className="flex justify-center md:col-span-5 md:row-start-4">
-            <span className="h-6 w-px bg-border" />
+            <span className="h-10 w-px bg-border md:h-12" />
           </div>
-          <Node {...nodeProps('infra')} className="md:col-span-5 md:row-start-5" />
+          <Node {...nodeProps('infra')} wide className="md:col-span-5 md:row-start-5" />
         </div>
 
-        <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
-          <p className="text-sm text-muted-foreground">{arch.hint}</p>
+        <div className="mt-6 flex justify-center">
           <button
             type="button"
             onClick={play}
@@ -121,31 +122,43 @@ const ArchitectureDiagram = () => {
           </button>
         </div>
 
-        <div aria-live="polite" className="dashboard-card mt-4 min-h-[13rem]">
-          {current && (
-            <p className="mb-4 flex items-start gap-3 rounded-md border border-primary/30 bg-primary/10 px-4 py-3 text-foreground">
-              <span className="font-mono text-xs text-primary-text">
-                {step + 1}/{arch.journey.length}
-              </span>
-              <span>{current.text}</span>
-            </p>
-          )}
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 className="text-xl font-semibold text-foreground">{node.name}</h4>
-            <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">{node.kind}</span>
+        <div aria-live="polite" className="dashboard-card mt-4">
+          {/* faixa de altura fixa: mostra a dica ou o passo do pedido sem empurrar o resto */}
+          <div className="mb-5 flex min-h-[3.25rem] items-center gap-3 rounded-md border border-dashed border-border px-4 py-2 text-sm text-muted-foreground data-[playing=true]:border-solid data-[playing=true]:border-primary/30 data-[playing=true]:bg-primary/10 data-[playing=true]:text-foreground" data-playing={!!current}>
+            {current ? (
+              <>
+                <span className="shrink-0 font-mono text-xs text-primary-text">
+                  {step + 1}/{arch.journey.length}
+                </span>
+                <span>{current.text}</span>
+              </>
+            ) : (
+              <span>{arch.hint}</span>
+            )}
           </div>
-          <p className="mt-2 text-muted-foreground">{node.description}</p>
-          <p className="mt-4 text-sm text-foreground/85">
-            <span className="mr-2 font-mono text-xs uppercase tracking-wide text-primary-text">{arch.reallife}</span>
-            {node.reallife}
-          </p>
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">{arch.tech}</span>
-            {node.tech.map((name) => (
-              <span key={name} className="rounded border border-border px-2 py-0.5 font-mono text-xs text-foreground/80">
-                {name}
-              </span>
-            ))}
+
+          <div className="grid gap-6 md:grid-cols-[1.3fr_1fr] md:gap-8">
+            <div>
+              <h4 className="text-xl font-semibold text-foreground">{node.name}</h4>
+              <p className="mb-3 font-mono text-xs uppercase tracking-wide text-primary-text">{node.kind}</p>
+              <p className="text-muted-foreground">{node.description}</p>
+            </div>
+            <div className="space-y-4 md:border-l md:border-border md:pl-8">
+              <p className="text-sm text-foreground/85">
+                <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-primary-text">{arch.reallife}</span>
+                {node.reallife}
+              </p>
+              <div>
+                <span className="mb-2 block font-mono text-xs uppercase tracking-wide text-muted-foreground">{arch.tech}</span>
+                <div className="flex flex-wrap gap-2">
+                  {node.tech.map((name) => (
+                    <span key={name} className="rounded border border-border px-2 py-0.5 font-mono text-xs text-foreground/80">
+                      {name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

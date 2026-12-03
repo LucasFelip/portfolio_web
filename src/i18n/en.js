@@ -19,6 +19,15 @@ export const en = {
     projetos: 'Projects',
     contatos: 'Contact',
   },
+  palette: {
+    title: 'Command palette',
+    placeholder: 'Type a command or section…',
+    empty: 'No commands found.',
+    goTo: 'Go to',
+    switchLang: 'Switch language to Portuguese',
+    email: 'Send email',
+    open: 'Open command palette',
+  },
   cv: { download: 'Download CV', short: 'CV', aria: 'Download résumé (PDF)' },
   time: {
     lessThanMonth: 'less than 1 month',

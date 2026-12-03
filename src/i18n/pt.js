@@ -19,6 +19,15 @@ export const pt = {
     projetos: 'Projetos',
     contatos: 'Contatos',
   },
+  palette: {
+    title: 'Paleta de comandos',
+    placeholder: 'Digite um comando ou seção…',
+    empty: 'Nenhum comando encontrado.',
+    goTo: 'Ir para',
+    switchLang: 'Mudar idioma para inglês',
+    email: 'Enviar e-mail',
+    open: 'Abrir paleta de comandos',
+  },
   cv: { download: 'Baixar CV', short: 'CV', aria: 'Baixar currículo (PDF)' },
   time: {
     lessThanMonth: 'há menos de 1 mês',

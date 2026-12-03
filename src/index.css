@@ -105,6 +105,54 @@
   }
 }
 
+/* Cantos estilo HUD: aparecem no hover e se encaixam no card. Usa ::after (o ::before é do spotlight). */
+@media (hover: hover) and (pointer: fine) {
+  .hud-corners::after {
+    --c: hsl(var(--primary-text));
+    content: '';
+    position: absolute;
+    inset: 8px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease, inset 0.3s ease;
+    background:
+      linear-gradient(var(--c), var(--c)) top left / 12px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) top left / 1px 12px no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / 12px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / 1px 12px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / 12px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / 1px 12px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / 12px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / 1px 12px no-repeat;
+  }
+  .hud-corners:hover::after {
+    inset: 4px;
+    opacity: 0.8;
+  }
+}
+
+/* Grid que acende sob o cursor no hero (posição vem de useSpotlight). */
+.bg-grid-glow {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bg-grid-glow {
+    display: block;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background-image:
+      linear-gradient(hsl(var(--primary-text) / 0.55) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary-text) / 0.55) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(200px circle at var(--mx, -999px) var(--my, -999px), black, transparent 75%);
+    -webkit-mask-image: radial-gradient(200px circle at var(--mx, -999px) var(--my, -999px), black, transparent 75%);
+  }
+  .grid-reactive:hover .bg-grid-glow {
+    opacity: 1;
+  }
+}
+
 /* Blobs de luz que flutuam devagar atrás do hero. Só transform, barato para o compositor. */
 .hero-blob {
   position: absolute;
@@ -188,7 +236,11 @@
   .dashboard-card:hover {
     translate: none !important;
   }
-  .btn-shimmer::after {
-    display: none;
+  .btn-shimmer::after,
+  .bg-grid-glow {
+    display: none !important;
+  }
+  .hud-corners::after {
+    transition: none;
   }
 }

@@ -9,6 +9,7 @@ import { CV_URL } from '@/lib/constants';
 import ProfileAvatar from '@/components/ProfileAvatar';
 import { Download } from 'lucide-react';
 import { scrollToSection } from '@/hooks/useActiveSection';
+import { useTyping } from '@/hooks/useTyping';
 
 // só entram aqui experiências sem terminoAno (em andamento) e com statusLabel definido
 const currentExperiences = experiencesData.filter((exp) => !exp.terminoAno && exp.statusLabel);
@@ -17,6 +18,7 @@ const stack = ['Java', 'Spring Boot', 'Angular', 'Flutter', 'Docker', 'Azure', '
 
 const HeroSection = () => {
   const { t, tr } = useI18n();
+  const { typed, revealed } = useTyping(['$ status --current', '$ stack --list']);
   const name = "Lucas Ferreira";
   const title = t.hero.title;
   const bio = t.hero.bio;
@@ -25,8 +27,9 @@ const HeroSection = () => {
   );
 
   return (
-    <section id="principal" className="relative min-h-screen flex items-center justify-center py-16 md:py-24 overflow-hidden">
+    <section id="principal" className="grid-reactive relative min-h-screen flex items-center justify-center py-16 md:py-24 overflow-hidden">
       <div className="absolute inset-0 bg-grid" />
+      <div aria-hidden="true" className="bg-grid-glow absolute inset-0" />
       <div aria-hidden="true" className="hero-blob -left-24 top-10 h-96 w-96" />
       <div aria-hidden="true" className="hero-blob -right-16 bottom-0 h-80 w-80 [animation-delay:-11s] [animation-direction:alternate-reverse]" />
       <div className="container relative mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
@@ -103,8 +106,8 @@ const HeroSection = () => {
             </div>
             <div className="p-5 space-y-4">
               <div>
-                <p className="text-muted-foreground">$ status --current</p>
-                <ul className="mt-2 space-y-1.5">
+                <p className="min-h-[1.25rem] text-muted-foreground">{typed[0]}</p>
+                <ul className={`mt-2 space-y-1.5 transition-opacity duration-500 ${revealed[0] ? 'opacity-100' : 'opacity-0'}`}>
                   {statusItems.map((item) => (
                     <li key={item} suppressHydrationWarning className="flex items-center gap-2 text-foreground/90">
                       <span className="text-primary-text animate-pulse">●</span> {item}
@@ -113,8 +116,8 @@ const HeroSection = () => {
                 </ul>
               </div>
               <div>
-                <p className="text-muted-foreground">$ stack --list</p>
-                <div className="mt-2 flex flex-wrap gap-2">
+                <p className="min-h-[1.25rem] text-muted-foreground">{typed[1]}</p>
+                <div className={`mt-2 flex flex-wrap gap-2 transition-opacity duration-500 ${revealed[1] ? 'opacity-100' : 'opacity-0'}`}>
                   {stack.map((tech) => (
                     <span
                       key={tech}

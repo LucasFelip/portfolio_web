@@ -1,10 +1,11 @@
 import React from 'react';
 import { m } from 'framer-motion';
-import { Home, User, Briefcase, Layers, Mail, Github, Wrench, Download } from 'lucide-react';
+import { Search, Home, User, Briefcase, Layers, Mail, Github, Wrench, Download } from 'lucide-react';
 import { navItems, useActiveSection } from '@/hooks/useActiveSection';
 import { CV_URL } from '@/lib/constants';
 import { useI18n } from '@/i18n';
 import LanguageToggle from '@/components/LanguageToggle';
+import { openCommandPalette } from '@/lib/palette';
 
 const icons = {
   principal: Home,
@@ -60,6 +61,15 @@ const Header = () => {
           <Download aria-hidden="true" className="w-3.5 h-3.5" />
           <span className="hidden lg:inline">{t.cv.short}</span>
         </a>
+        <button
+          type="button"
+          onClick={openCommandPalette}
+          aria-label={t.palette.open}
+          className="flex items-center gap-1.5 px-1.5 xs:px-2 py-1.5 rounded-md font-mono text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <Search aria-hidden="true" className="w-3.5 h-3.5" />
+          <kbd className="hidden xl:inline rounded border border-border px-1 py-px text-[0.65rem]">Ctrl K</kbd>
+        </button>
         <LanguageToggle />
       </nav>
     </m.header>

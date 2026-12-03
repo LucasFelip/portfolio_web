@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-// Spotlight nos cards: um único listener delegado atualiza --mx/--my do .dashboard-card sob o cursor.
+// Spotlight nos cards: um único listener delegado atualiza --mx/--my do .dashboard-card (ou da área .grid-reactive) sob o cursor.
 // O brilho em si é CSS puro (ver .dashboard-card::before em index.css).
 export function useSpotlight() {
   useEffect(() => {
@@ -11,7 +11,7 @@ export function useSpotlight() {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        const card = e.target instanceof Element ? e.target.closest('.dashboard-card') : null;
+        const card = e.target instanceof Element ? e.target.closest('.dashboard-card, .grid-reactive') : null;
         if (!card) return;
         const rect = card.getBoundingClientRect();
         card.style.setProperty('--mx', `${e.clientX - rect.left}px`);

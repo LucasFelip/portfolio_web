@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroSection from '@/components/HeroSection';
@@ -13,12 +13,16 @@ import { m, AnimatePresence, MotionConfig, LazyMotion, domAnimation } from 'fram
 import { useI18n } from '@/i18n';
 import CaseStudiesSection from '@/components/engineering/CaseStudiesSection';
 import ExperienceSection from '@/components/ExperienceSection';
+const CommandPalette = lazy(() => import('@/components/CommandPalette'));
 import ScrollProgress from '@/components/ScrollProgress';
 import { useSpotlight } from '@/hooks/useSpotlight';
 
 const PortfolioPage = () => {
   const { t } = useI18n();
   useSpotlight();
+  // a paleta só existe no cliente e carrega depois da hidratação
+  const [paletteReady, setPaletteReady] = useState(false);
+  useEffect(() => setPaletteReady(true), []);
 
   return (
     <LazyMotion features={domAnimation}>
@@ -31,6 +35,11 @@ const PortfolioPage = () => {
         {t.a11y.skipLink}
       </a>
       <ScrollProgress />
+      {paletteReady && (
+        <Suspense fallback={null}>
+          <CommandPalette />
+        </Suspense>
+      )}
       <Header />
       <AnimatePresence>
         <m.main

@@ -19,7 +19,6 @@ import ScrollProgress from '@/components/ScrollProgress';
 import { useSpotlight } from '@/hooks/useSpotlight';
 import { useMagnetic } from '@/hooks/useMagnetic';
 import { useSecretTriggers } from '@/hooks/useSecretTriggers';
-import CursorRing from '@/components/CursorRing';
 
 const PortfolioPage = () => {
   const { t } = useI18n();
@@ -43,7 +42,6 @@ const PortfolioPage = () => {
         {t.a11y.skipLink}
       </a>
       <ScrollProgress />
-      <CursorRing />
       {paletteReady && (
         <Suspense fallback={null}>
           <CommandPalette />

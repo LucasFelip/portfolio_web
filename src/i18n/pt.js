@@ -19,6 +19,16 @@ export const pt = {
     projetos: 'Projetos',
     contatos: 'Contatos',
   },
+  secret: {
+    title: 'Console secreto',
+    inputLabel: 'Digite um comando',
+    achievement: '★ Conquista desbloqueada: você achou o console secreto.',
+    welcome: "Bem-vindo. Digite 'help' para ver os comandos.",
+    help: ['help      lista os comandos', 'whoami    quem sou eu', 'stack     tecnologias que uso', 'status    disponibilidade', 'contact   formas de contato', 'projects  ir para os projetos', 'cv        abrir o currículo', 'clear     limpar a tela', 'exit      fechar'],
+    notFound: 'comando não encontrado',
+    going: 'indo para os projetos…',
+    opening: 'abrindo o currículo…',
+  },
   palette: {
     title: 'Paleta de comandos',
     placeholder: 'Digite um comando ou seção…',

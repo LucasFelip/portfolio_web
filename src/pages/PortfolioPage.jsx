@@ -13,13 +13,21 @@ import { m, AnimatePresence, MotionConfig, LazyMotion, domAnimation } from 'fram
 import { useI18n } from '@/i18n';
 import CaseStudiesSection from '@/components/engineering/CaseStudiesSection';
 import ExperienceSection from '@/components/ExperienceSection';
+const SecretConsole = lazy(() => import('@/components/SecretConsole'));
 const CommandPalette = lazy(() => import('@/components/CommandPalette'));
 import ScrollProgress from '@/components/ScrollProgress';
 import { useSpotlight } from '@/hooks/useSpotlight';
+import { useMagnetic } from '@/hooks/useMagnetic';
+import { useSecretTriggers } from '@/hooks/useSecretTriggers';
+import CursorRing from '@/components/CursorRing';
 
 const PortfolioPage = () => {
   const { t } = useI18n();
   useSpotlight();
+  useMagnetic();
+  // console secreto: null até a primeira abertura, quando o chunk é carregado
+  const [secret, setSecret] = useState(null);
+  useSecretTriggers(React.useCallback((reason) => setSecret({ open: true, reason }), []));
   // a paleta só existe no cliente e carrega depois da hidratação
   const [paletteReady, setPaletteReady] = useState(false);
   useEffect(() => setPaletteReady(true), []);
@@ -35,6 +43,7 @@ const PortfolioPage = () => {
         {t.a11y.skipLink}
       </a>
       <ScrollProgress />
+      <CursorRing />
       {paletteReady && (
         <Suspense fallback={null}>
           <CommandPalette />
@@ -64,6 +73,15 @@ const PortfolioPage = () => {
         </m.main>
       </AnimatePresence>
       <Footer />
+      {secret && (
+        <Suspense fallback={null}>
+          <SecretConsole
+            open={secret.open}
+            reason={secret.reason}
+            onOpenChange={(open) => setSecret((prev) => (prev ? { ...prev, open } : prev))}
+          />
+        </Suspense>
+      )}
     </div>
     </MotionConfig>
     </LazyMotion>

@@ -19,6 +19,16 @@ export const en = {
     projetos: 'Projects',
     contatos: 'Contact',
   },
+  secret: {
+    title: 'Secret console',
+    inputLabel: 'Type a command',
+    achievement: '★ Achievement unlocked: you found the secret console.',
+    welcome: "Welcome. Type 'help' to list the commands.",
+    help: ['help      list commands', 'whoami    who I am', 'stack     technologies I use', 'status    availability', 'contact   ways to reach me', 'projects  jump to projects', 'cv        open the résumé', 'clear     clear the screen', 'exit      close'],
+    notFound: 'command not found',
+    going: 'heading to projects…',
+    opening: 'opening the résumé…',
+  },
   palette: {
     title: 'Command palette',
     placeholder: 'Type a command or section…',

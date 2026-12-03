@@ -5,6 +5,7 @@ import { navItems, useActiveSection } from '@/hooks/useActiveSection';
 import { CV_URL } from '@/lib/constants';
 import { useI18n } from '@/i18n';
 import LanguageToggle from '@/components/LanguageToggle';
+import DecodeText from '@/components/DecodeText';
 import { openCommandPalette } from '@/lib/palette';
 
 const icons = {
@@ -48,7 +49,7 @@ const Header = () => {
               whileTap={{ scale: 0.95 }}
             >
               <Icon aria-hidden="true" className="w-3.5 h-3.5 z-10" />
-              <span className="z-10 hidden lg:inline">{t.nav[item.id]}</span>
+              <span className="z-10 hidden lg:inline"><DecodeText>{t.nav[item.id]}</DecodeText></span>
             </m.button>
           );
         })}

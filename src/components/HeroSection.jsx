@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { experiencesData } from '@/data/experiences';
 import { tempoDesde } from '@/lib/dateUtils';
 import { useI18n } from '@/i18n';
-import { CV_URL } from '@/lib/constants';
+import { CV_URL, STACK } from '@/lib/constants';
 import ProfileAvatar from '@/components/ProfileAvatar';
 import { Download } from 'lucide-react';
 import { scrollToSection } from '@/hooks/useActiveSection';
@@ -13,8 +13,6 @@ import { useTyping } from '@/hooks/useTyping';
 
 // só entram aqui experiências sem terminoAno (em andamento) e com statusLabel definido
 const currentExperiences = experiencesData.filter((exp) => !exp.terminoAno && exp.statusLabel);
-
-const stack = ['Java', 'Spring Boot', 'Angular', 'Flutter', 'Docker', 'Azure', 'PostgreSQL', 'SQL Server'];
 
 const HeroSection = () => {
   const { t, tr } = useI18n();
@@ -77,15 +75,15 @@ const HeroSection = () => {
             transition={{ duration: 0.4, delay: 0.15, ease: "easeOut" }}
             className="flex flex-wrap items-center justify-center md:justify-start gap-4 mt-8 xs:mt-10"
           >
-            <Button size="lg" onClick={() => scrollToSection('projetos')}>
+            <Button size="lg" data-magnetic onClick={() => scrollToSection('projetos')}>
               {t.hero.viewProjects}
             </Button>
-            <Button size="lg" variant="outline" asChild>
+            <Button size="lg" variant="outline" data-magnetic asChild>
               <a href={CV_URL} download>
                 <Download aria-hidden="true" className="w-4 h-4 mr-2" /> {t.cv.download}
               </a>
             </Button>
-            <Button size="lg" variant="ghost" onClick={() => scrollToSection('contatos')}>
+            <Button size="lg" variant="ghost" data-magnetic onClick={() => scrollToSection('contatos')}>
               {t.hero.contact}
             </Button>
           </m.div>
@@ -118,7 +116,7 @@ const HeroSection = () => {
               <div>
                 <p className="min-h-[1.25rem] text-muted-foreground">{typed[1]}</p>
                 <div className={`mt-2 flex flex-wrap gap-2 transition-opacity duration-500 ${revealed[1] ? 'opacity-100' : 'opacity-0'}`}>
-                  {stack.map((tech) => (
+                  {STACK.map((tech) => (
                     <span
                       key={tech}
                       className="border border-border rounded px-2 py-0.5 text-xs text-foreground/80"

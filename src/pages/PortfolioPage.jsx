@@ -13,9 +13,12 @@ import { m, AnimatePresence, MotionConfig, LazyMotion, domAnimation } from 'fram
 import { useI18n } from '@/i18n';
 import CaseStudiesSection from '@/components/engineering/CaseStudiesSection';
 import ExperienceSection from '@/components/ExperienceSection';
+import ScrollProgress from '@/components/ScrollProgress';
+import { useSpotlight } from '@/hooks/useSpotlight';
 
 const PortfolioPage = () => {
   const { t } = useI18n();
+  useSpotlight();
 
   return (
     <LazyMotion features={domAnimation}>
@@ -27,6 +30,7 @@ const PortfolioPage = () => {
       >
         {t.a11y.skipLink}
       </a>
+      <ScrollProgress />
       <Header />
       <AnimatePresence>
         <m.main

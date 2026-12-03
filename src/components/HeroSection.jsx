@@ -27,6 +27,8 @@ const HeroSection = () => {
   return (
     <section id="principal" className="relative min-h-screen flex items-center justify-center py-16 md:py-24 overflow-hidden">
       <div className="absolute inset-0 bg-grid" />
+      <div aria-hidden="true" className="hero-blob -left-24 top-10 h-96 w-96" />
+      <div aria-hidden="true" className="hero-blob -right-16 bottom-0 h-80 w-80 [animation-delay:-11s] [animation-direction:alternate-reverse]" />
       <div className="container relative mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
         <div className="text-center md:text-left">
           <m.div

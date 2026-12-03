@@ -232,6 +232,50 @@ html {
   background: hsl(var(--primary) / 0.7);
 }
 
+/* Linha de conexão com um ponto de dados que viaja de uma peça à outra (diagrama de arquitetura). */
+.flow-line {
+  position: relative;
+  display: block;
+  background: hsl(var(--border));
+}
+.flow-line::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 9999px;
+  background: hsl(var(--primary-text));
+  box-shadow: 0 0 10px hsl(var(--primary-text) / 0.8);
+  opacity: 0.55;
+  animation: flow-y 2.2s ease-in-out infinite;
+}
+.flow-line.is-lit::after {
+  opacity: 1;
+  animation-duration: 1s;
+}
+@keyframes flow-y {
+  0% { top: 0; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { top: calc(100% - 7px); opacity: 0; }
+}
+@keyframes flow-x {
+  0% { left: 0; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { left: calc(100% - 7px); opacity: 0; }
+}
+@media (min-width: 768px) {
+  .flow-line:not(.flow-line-v)::after {
+    top: 50%;
+    left: 0;
+    margin-left: 0;
+    margin-top: -3.5px;
+    animation-name: flow-x;
+  }
+}
+
 @page {
   margin: 14mm;
 }
@@ -248,6 +292,10 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .flow-line::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
   html {
     scroll-behavior: auto;
   }

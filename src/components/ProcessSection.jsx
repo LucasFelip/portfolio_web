@@ -2,6 +2,7 @@ import React from 'react';
 import { m } from 'framer-motion';
 import { MessagesSquare, FileText, Layers, PackageCheck, Bot, UserCheck, Check } from 'lucide-react';
 import { useI18n } from '@/i18n';
+import ArchitectureDiagram from '@/components/ArchitectureDiagram';
 
 const stepIcons = [MessagesSquare, FileText, Layers, PackageCheck];
 
@@ -65,9 +66,11 @@ const ProcessSection = () => {
           })}
         </ol>
 
+        <ArchitectureDiagram />
+
         <m.div
           {...fadeUp}
-          className="mt-12 overflow-hidden rounded-lg border border-primary/30 bg-card/60 shadow-2xl shadow-black/40 backdrop-blur-sm"
+          className="mt-16 overflow-hidden rounded-lg border border-primary/30 bg-card/60 shadow-2xl shadow-black/40 backdrop-blur-sm"
         >
           <div className="flex items-center gap-1.5 border-b border-border bg-black/20 px-4 py-3">
             <span className="h-2.5 w-2.5 rounded-full bg-destructive/70" />

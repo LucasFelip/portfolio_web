@@ -7,3 +7,6 @@ export const CONTACT = {
   github: 'https://github.com/LucasFelip',
   site: 'https://devlucasferreira.netlify.app',
 };
+
+// Tecnologias exibidas no terminal do hero e no console secreto.
+export const STACK = ['Java', 'Spring Boot', 'Angular', 'Flutter', 'Docker', 'Azure', 'PostgreSQL', 'SQL Server'];

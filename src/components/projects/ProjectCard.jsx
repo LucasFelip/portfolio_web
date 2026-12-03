@@ -30,7 +30,7 @@ const ProjectCard = ({ repo }) => {
       transition={{ duration: 0.5 }}
       className="h-full"
     >
-      <div className="dashboard-card !p-0 overflow-hidden h-full flex flex-col hover:border-primary/50 transition-colors">
+      <div className="dashboard-card hud-corners !p-0 overflow-hidden h-full flex flex-col hover:border-primary/50 transition-colors">
         <div className="flex items-center gap-2 px-4 py-2.5 border-b border-border bg-black/20">
           <Github aria-hidden="true" className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
           <span className="font-mono text-xs text-foreground/90 truncate">{repo.name}</span>

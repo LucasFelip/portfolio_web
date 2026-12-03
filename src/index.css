@@ -62,6 +62,17 @@
   html {
     scroll-behavior: smooth;
   }
+  body {
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1, h2, h3 {
+    @apply tracking-tight;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.45);
+    color: hsl(var(--foreground));
+  }
 }
 
 .section-label {
@@ -69,7 +80,112 @@
 }
 
 .dashboard-card {
-  @apply rounded-lg border border-border bg-card/60 backdrop-blur-sm p-5;
+  @apply relative rounded-lg border border-border bg-card/60 backdrop-blur-sm p-5;
+  transition: border-color 0.25s ease, translate 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Spotlight que segue o cursor (posição vem de useSpotlight). Só em dispositivos com mouse. */
+@media (hover: hover) and (pointer: fine) {
+  .dashboard-card:not(.overflow-x-auto):hover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), hsl(var(--primary) / 0.16), transparent 70%);
+    animation: fade-in-soft 0.3s ease both;
+  }
+  .dashboard-card:not(.overflow-x-auto):hover {
+    translate: 0 -2px;
+    box-shadow: 0 12px 32px -16px hsl(var(--primary) / 0.45);
+  }
+}
+
+@keyframes fade-in-soft {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Cantos estilo HUD: aparecem no hover e se encaixam no card. Usa ::after (o ::before é do spotlight). */
+@media (hover: hover) and (pointer: fine) {
+  .hud-corners:hover::after {
+    --c: hsl(var(--primary-text));
+    content: '';
+    position: absolute;
+    inset: 4px;
+    pointer-events: none;
+    opacity: 0.8;
+    animation: hud-in 0.3s ease both;
+    background:
+      linear-gradient(var(--c), var(--c)) top left / 12px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) top left / 1px 12px no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / 12px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / 1px 12px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / 12px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / 1px 12px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / 12px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / 1px 12px no-repeat;
+  }
+}
+
+@keyframes hud-in {
+  from { inset: 8px; opacity: 0; }
+  to { inset: 4px; opacity: 0.8; }
+}
+
+/* Grid que acende sob o cursor no hero (posição vem de useSpotlight). */
+.bg-grid-glow {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bg-grid-glow {
+    display: block;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background-image:
+      linear-gradient(hsl(var(--primary-text) / 0.55) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary-text) / 0.55) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(200px circle at var(--mx, -999px) var(--my, -999px), black, transparent 75%);
+    -webkit-mask-image: radial-gradient(200px circle at var(--mx, -999px) var(--my, -999px), black, transparent 75%);
+  }
+  .grid-reactive:hover .bg-grid-glow {
+    opacity: 1;
+  }
+}
+
+/* Blobs de luz que flutuam devagar atrás do hero. Só transform, barato para o compositor. */
+.hero-blob {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, hsl(var(--primary) / 0.2), transparent 68%);
+  pointer-events: none;
+  will-change: transform;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from { transform: translate3d(-4%, -3%, 0) scale(1); }
+  to { transform: translate3d(5%, 4%, 0) scale(1.12); }
+}
+
+/* Brilho que atravessa o botão primário no hover. */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, hsl(0 0% 100% / 0.22) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.btn-shimmer:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.7s ease;
 }
 
 .bg-grid {
@@ -96,11 +212,80 @@
   50% { opacity: 0; }
 }
 
+/* Scrollbar fina e escura, no tom do tema. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--primary) / 0.5) hsl(var(--background));
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.45);
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--background));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.7);
+}
+
+/* Linha de conexão com um ponto de dados que viaja de uma peça à outra (diagrama de arquitetura). */
+.flow-line {
+  position: relative;
+  display: block;
+  background: hsl(var(--border));
+}
+.flow-line::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 9999px;
+  background: hsl(var(--primary-text));
+  box-shadow: 0 0 10px hsl(var(--primary-text) / 0.8);
+  opacity: 0.55;
+  animation: flow-y 2.2s ease-in-out infinite;
+}
+.flow-line.is-lit::after {
+  opacity: 1;
+  animation-duration: 1s;
+}
+@keyframes flow-y {
+  0% { top: 0; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { top: calc(100% - 7px); opacity: 0; }
+}
+@keyframes flow-x {
+  0% { left: 0; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { left: calc(100% - 7px); opacity: 0; }
+}
+@media (min-width: 768px) {
+  .flow-line:not(.flow-line-v)::after {
+    top: 50%;
+    left: 0;
+    margin-left: 0;
+    margin-top: -3.5px;
+    animation-name: flow-x;
+  }
+}
+
 @page {
   margin: 14mm;
 }
 
 @media print {
+  h1 {
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
   html,
   body {
     background: #fff !important;
@@ -108,12 +293,29 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .flow-line::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
   html {
     scroll-behavior: auto;
   }
   .blink-cursor::after,
   .animate-pulse,
-  .animate-spin {
+  .animate-spin,
+  .hero-blob {
+    animation: none !important;
+  }
+  .dashboard-card,
+  .dashboard-card:hover {
+    translate: none !important;
+  }
+  .btn-shimmer::after,
+  .bg-grid-glow {
+    display: none !important;
+  }
+  .hud-corners:hover::after,
+  .dashboard-card:hover::before {
     animation: none !important;
   }
 }

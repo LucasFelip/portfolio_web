@@ -53,7 +53,7 @@ const ServicesSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="dashboard-card h-full flex flex-col hover:border-primary/50 transition-colors"
+                className="dashboard-card hud-corners h-full flex flex-col hover:border-primary/50 transition-colors"
               >
                 <div className="flex items-start justify-between mb-4">
                   <div className="w-11 h-11 rounded-md border border-primary/30 bg-primary/10 text-primary-text flex items-center justify-center">

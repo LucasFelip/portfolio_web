@@ -5,7 +5,7 @@ import { navItems, scrollToSection } from '@/hooks/useActiveSection';
 import { CV_URL, CONTACT } from '@/lib/constants';
 import { useI18n } from '@/i18n';
 
-import { PALETTE_OPEN_EVENT as OPEN_EVENT } from '@/lib/palette';
+import { PALETTE_OPEN_EVENT as OPEN_EVENT, consumePendingOpen } from '@/lib/palette';
 
 const CommandPalette = () => {
   const { t, lang, setLang } = useI18n();
@@ -58,7 +58,12 @@ const CommandPalette = () => {
         setOpen((v) => !v);
       }
     };
-    const onOpen = () => setOpen(true);
+    const onOpen = () => {
+      consumePendingOpen();
+      setOpen(true);
+    };
+    // pedido feito antes de a paleta carregar (atalho ou botão)
+    if (consumePendingOpen()) setOpen(true);
     window.addEventListener('keydown', onKey);
     window.addEventListener(OPEN_EVENT, onOpen);
     return () => {

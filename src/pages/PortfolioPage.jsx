@@ -16,6 +16,7 @@ import ExperienceSection from '@/components/ExperienceSection';
 const SecretConsole = lazy(() => import('@/components/SecretConsole'));
 const CommandPalette = lazy(() => import('@/components/CommandPalette'));
 import ScrollProgress from '@/components/ScrollProgress';
+import { openCommandPalette, PALETTE_OPEN_EVENT } from '@/lib/palette';
 import { useSpotlight } from '@/hooks/useSpotlight';
 import { useMagnetic } from '@/hooks/useMagnetic';
 import { useSecretTriggers } from '@/hooks/useSecretTriggers';
@@ -27,9 +28,26 @@ const PortfolioPage = () => {
   // console secreto: null até a primeira abertura, quando o chunk é carregado
   const [secret, setSecret] = useState(null);
   useSecretTriggers(React.useCallback((reason) => setSecret({ open: true, reason }), []));
-  // a paleta só existe no cliente e carrega depois da hidratação
+  // A paleta só existe no cliente e carrega fora da janela de carregamento (no primeiro pedido para abri-la ou depois de alguns segundos).
   const [paletteReady, setPaletteReady] = useState(false);
-  useEffect(() => setPaletteReady(true), []);
+  useEffect(() => {
+    if (paletteReady) return undefined;
+    const load = () => setPaletteReady(true);
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCommandPalette();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener(PALETTE_OPEN_EVENT, load);
+    const timer = window.setTimeout(load, 6000);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener(PALETTE_OPEN_EVENT, load);
+      window.clearTimeout(timer);
+    };
+  }, [paletteReady]);
 
   return (
     <LazyMotion features={domAnimation}>

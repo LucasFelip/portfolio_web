@@ -16,7 +16,8 @@ const currentExperiences = experiencesData.filter((exp) => !exp.terminoAno && ex
 
 const HeroSection = () => {
   const { t, tr } = useI18n();
-  const { typed, revealed } = useTyping(['$ status --current', '$ stack --list']);
+  const COMMANDS = ['$ status --current', '$ stack --list'];
+  const { line } = useTyping(COMMANDS);
   const name = "Lucas Ferreira";
   const title = t.hero.title;
   const bio = t.hero.bio;
@@ -104,8 +105,8 @@ const HeroSection = () => {
             </div>
             <div className="p-5 space-y-4">
               <div>
-                <p className="min-h-[1.25rem] text-muted-foreground">{typed[0]}</p>
-                <ul className={`mt-2 space-y-1.5 transition-opacity duration-500 ${revealed[0] ? 'opacity-100' : 'opacity-0'}`}>
+                <p ref={line(0)} className="min-h-[1.25rem] text-muted-foreground">{COMMANDS[0]}</p>
+                <ul className="mt-2 space-y-1.5">
                   {statusItems.map((item) => (
                     <li key={item} suppressHydrationWarning className="flex items-center gap-2 text-foreground/90">
                       <span className="text-primary-text animate-pulse">●</span> {item}
@@ -114,8 +115,8 @@ const HeroSection = () => {
                 </ul>
               </div>
               <div>
-                <p className="min-h-[1.25rem] text-muted-foreground">{typed[1]}</p>
-                <div className={`mt-2 flex flex-wrap gap-2 transition-opacity duration-500 ${revealed[1] ? 'opacity-100' : 'opacity-0'}`}>
+                <p ref={line(1)} className="min-h-[1.25rem] text-muted-foreground">{COMMANDS[1]}</p>
+                <div className="mt-2 flex flex-wrap gap-2">
                   {STACK.map((tech) => (
                     <span
                       key={tech}

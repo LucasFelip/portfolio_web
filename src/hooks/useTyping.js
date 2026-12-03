@@ -1,54 +1,66 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 
 // useLayoutEffect avisa no SSR; no servidor o efeito simplesmente não roda.
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-const CHAR_MS = 32;
-const PAUSE_MS = 280;
+const START_MS = 200;
+const CHAR_MS = 24;
+const PAUSE_MS = 160;
 
-// Digita uma lista de comandos em sequência. Sem progresso (SSR, reduced motion, depois do fim)
-// o resultado é o texto completo, então o HTML pré-gerado continua legível e sem JS.
-// Retorna { typed: string[], revealed: boolean[] }, em que revealed[i] indica que a saída do comando i já pode aparecer.
+// Digita uma lista de comandos em sequência escrevendo direto no DOM (sem estado do React, então
+// nada renderiza de novo a cada tecla). Só as linhas de comando são digitadas: a saída fica sempre
+// visível, para não atrasar o Speed Index. O HTML pré-gerado já traz o texto completo, então com
+// reduced motion, sem JS ou depois do fim da animação tudo aparece.
+// Uso: <p ref={line(0)}>texto completo</p>
 export function useTyping(commands) {
-  const [progress, setProgress] = useState(null); // { cmd, chars } enquanto digita; null = tudo visível
+  const lines = useRef([]);
   const key = commands.join('\n');
 
   useIsoLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
+    const list = key.split('\n');
+    const lineEls = lines.current;
     let cancelled = false;
     let timer = 0;
-    const list = key.split('\n');
 
-    const run = (cmd, chars) => {
+    const showAll = () => {
+      list.forEach((text, i) => {
+        if (lineEls[i]) lineEls[i].textContent = text;
+      });
+    };
+
+    // estado inicial da animação: comandos vazios (antes da primeira pintura)
+    list.forEach((_, i) => {
+      if (lineEls[i]) lineEls[i].textContent = '';
+    });
+
+    const type = (cmd, chars) => {
       if (cancelled) return;
       if (cmd >= list.length) {
-        setProgress(null);
+        showAll();
         return;
       }
-      setProgress({ cmd, chars });
+      if (lineEls[cmd]) lineEls[cmd].textContent = list[cmd].slice(0, chars);
       if (chars < list[cmd].length) {
-        timer = window.setTimeout(() => run(cmd, chars + 1), CHAR_MS);
+        timer = window.setTimeout(() => type(cmd, chars + 1), CHAR_MS);
       } else {
-        timer = window.setTimeout(() => run(cmd + 1, 0), PAUSE_MS);
+        timer = window.setTimeout(() => type(cmd + 1, 0), PAUSE_MS);
       }
     };
 
-    // pequeno atraso inicial para a página assentar antes de começar
-    setProgress({ cmd: 0, chars: 0 });
-    timer = window.setTimeout(() => run(0, 1), 450);
+    timer = window.setTimeout(() => type(0, 1), START_MS);
 
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
+      showAll();
     };
   }, [key]);
 
   return {
-    typed: commands.map((text, i) => {
-      if (!progress || i < progress.cmd) return text;
-      return i === progress.cmd ? text.slice(0, progress.chars) : '';
-    }),
-    revealed: commands.map((_, i) => !progress || i < progress.cmd),
+    line: (i) => (el) => {
+      lines.current[i] = el;
+    },
   };
 }

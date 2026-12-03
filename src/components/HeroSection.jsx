@@ -55,7 +55,7 @@ const HeroSection = () => {
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.05, ease: "easeOut" }}
-            className="text-4xl xs:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 text-foreground"
+            className="text-4xl xs:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 bg-gradient-to-b from-foreground to-foreground/65 bg-clip-text text-transparent"
           >
             {name}
           </m.h1>

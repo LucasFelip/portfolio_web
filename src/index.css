@@ -211,11 +211,36 @@
   50% { opacity: 0; }
 }
 
+/* Scrollbar fina e escura, no tom do tema. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--primary) / 0.5) hsl(var(--background));
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.45);
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--background));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.7);
+}
+
 @page {
   margin: 14mm;
 }
 
 @media print {
+  h1 {
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
   html,
   body {
     background: #fff !important;

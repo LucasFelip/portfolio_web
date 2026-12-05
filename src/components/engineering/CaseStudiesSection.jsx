@@ -32,7 +32,7 @@ const CaseStudiesSection = () => {
               key={study.id}
               {...fadeUp}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="dashboard-card h-full flex flex-col hover:border-primary/50 transition-colors"
+              className="dashboard-card hud-corners h-full flex flex-col hover:border-primary/50 transition-colors"
             >
               <p className="font-mono text-xs uppercase tracking-wide text-primary-text">{study.organizacao}</p>
               <h3 className="text-xl font-semibold text-foreground mt-1">{tr(study.titulo)}</h3>

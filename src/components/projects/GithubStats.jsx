@@ -2,6 +2,7 @@ import React from 'react';
 import { m } from 'framer-motion';
 import { getGithubStats } from '@/services/githubService';
 import { useI18n } from '@/i18n';
+import CountUp from '@/components/CountUp';
 
 // Cores de linguagem no padrão do GitHub; as demais usam um cinza neutro.
 const LANGUAGE_COLORS = {
@@ -55,7 +56,7 @@ const GithubStats = () => {
         {items.map((item) => (
           <div key={item.label} className="flex flex-col-reverse">
             <dt className="mt-1 text-xs text-muted-foreground md:text-sm">{item.label}</dt>
-            <dd className="font-mono text-xl font-bold text-primary-text md:text-3xl">{item.value}</dd>
+            <dd className="font-mono text-xl font-bold text-primary-text md:text-3xl"><CountUp value={item.value} /></dd>
           </div>
         ))}
       </dl>

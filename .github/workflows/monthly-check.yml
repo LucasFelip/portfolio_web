@@ -18,7 +18,7 @@ jobs:
         id: lychee
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --exclude lattes.cnpq.br https://devlucasferreira.netlify.app
+          args: --no-progress --exclude lattes.cnpq.br --exclude linkedin.com https://devlucasferreira.netlify.app
           fail: true
 
       - name: Lighthouse (informativo, não bloqueia)

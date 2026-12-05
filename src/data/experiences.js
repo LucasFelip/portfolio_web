@@ -137,6 +137,6 @@ export const experiencesData = [
       ],
     },
     tecnologias: ['Apache Pinot', 'MongoDB', 'Oracle PL/SQL', 'Java EE'],
-    link: 'https://portal.jucema.ma.gov.br/',
+    link: 'https://www.ma.gov.br/jucema',
   },
 ];
